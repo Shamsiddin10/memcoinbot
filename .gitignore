@@ -1,0 +1,33 @@
+# Maxfiy va shaxsiy sozlamalar (HECH QACHON GitHub ga yuklamang!)
+.env
+.env.local
+.env.*.local
+
+# Pozitsiyalar va bot holati
+positions.json
+positions.json.tmp
+positions.json.corrupt.*
+
+# Loglar va natijalar
+bot.log
+*.log
+backtest_results.json
+
+# Python kesh fayllari
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Virtual muhit
+.venv/
+venv/
+env/
+ENV/
+
+# IDE va tizim fayllari
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

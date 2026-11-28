@@ -1,0 +1,29 @@
+# Bu faylni ".env" deb nomlang (nuqta bilan boshlanadi, ".example" siz) va shu yerda to'ldiring.
+# MUHIM: .env faylni .gitignore ga qo'shing va hech kimga yubormang!
+
+# LIVE=1 faqat paper rejimda uzoq sinab bo'lgandan keyin!
+LIVE=0
+
+# Jupiter API kaliti (bepul): https://portal.jup.ag  (lite-api o'chirilmoqda, kalit kerak bo'ladi)
+JUP_API_KEY=
+
+# Jupiter API base URL (odatda o'zgartirish shart emas)
+JUP_BASE=https://api.jup.ag
+
+# Ommaviy RPC sekin va tez-tez rad etadi. LIVE uchun Helius/QuickNode/Alchemy kabi shaxsiy RPC oling.
+# Helius: https://helius.dev  |  QuickNode: https://quicknode.com  |  Alchemy: https://alchemy.com
+RPC_URL=https://api.mainnet-beta.solana.com
+
+# FAQAT yangi, kichik hamyon (burner) kaliti, base58 formatda. Asosiy hamyoningizni kiritmang!
+# Bu faylni hech kimga yubormang va GitHub ga yuklamang (.gitignore ga ".env" ni qo'shing).
+PRIVATE_KEY=
+
+# Telegram bildirishnomalar (ixtiyoriy)
+# @BotFather dan token oling: https://t.me/BotFather
+# Chat ID ni olish: botga /start yozing, keyin https://api.telegram.org/bot<TOKEN>/getUpdates
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+
+# Admin panel (telefon raqam va parol)
+ADMIN_PHONE=+998901234567
+ADMIN_PASSWORD=parol_kiriting
