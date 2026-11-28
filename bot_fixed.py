@@ -486,13 +486,45 @@ def load_state():
         return {}
 
 
+def _start_health_server():
+    """Render yoki boshqa bulutli xizmatlar uchun health-check HTTP server."""
+    port = os.getenv("PORT")
+    if not port:
+        return
+    try:
+        from http.server import HTTPServer, BaseHTTPRequestHandler
+        import threading
+
+        class HealthHandler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(b"OK - Jupiter Bot is running")
+
+            def log_message(self, format, *args):
+                pass  # Render loglarini to'ldirmaslik uchun
+
+        server = HTTPServer(("0.0.0.0", int(port)), HealthHandler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True, name="health-check")
+        thread.start()
+        log.info(f"Health-check HTTP server port {port} da ishga tushdi (Render)")
+    except Exception as e:
+        log.warning(f"Health serverni ishga tushirishda xato: {e}")
+
+
 # ---------- ASOSIY SIKL ----------
 def main():
+    _start_health_server()
+
+    default_capital = float(os.getenv("CAPITAL", 40))
+    default_goal = float(os.getenv("GOAL", 2400))
+
     ap = argparse.ArgumentParser(description="Jupiter memecoin bot (Solana)")
-    ap.add_argument("--capital", type=float, default=40,
-                    help="Boshlang'ich kapital USD (faqat PAPER rejim uchun)")
-    ap.add_argument("--goal", type=float, required=True,
-                    help="Maqsad USD — bot shu miqdorga yetganda to'xtaydi")
+    ap.add_argument("--capital", type=float, default=default_capital,
+                    help=f"Boshlang'ich kapital USD (default: ${default_capital:.2f})")
+    ap.add_argument("--goal", type=float, default=default_goal,
+                    help=f"Maqsad USD (default: ${default_goal:.2f})")
     ap.add_argument("--dry-run", action="store_true",
                     help="LIVE rejimda ham savdo qilmay, faqat signallarni ko'rsatish")
     a = ap.parse_args()
