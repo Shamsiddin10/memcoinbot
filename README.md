@@ -60,18 +60,10 @@ pip install -r requirements.txt
 ```bash
 copy _env.example .env
 ```
+So'ng `.env` faylida o'zingizning shaxsiy parametrlaringizni to'ldiring (RPC, kalitlar, Telegram token).
 
-`.env` faylini ochib, o'z parametrlaringizni kiriting:
-```ini
-LIVE=0                      # 0 - PAPER rejim (xavfsiz), 1 - LIVE rejim (haqiqiy pul)
-JUP_API_KEY=                # Jupiter API kaliti (portal.jup.ag)
-RPC_URL=https://api.mainnet-beta.solana.com
-PRIVATE_KEY=                # LIVE rejim uchun hamyon maxfiy kaliti (Base58)
-TELEGRAM_BOT_TOKEN=         # @BotFather dan olingan bot token
-TELEGRAM_CHAT_ID=           # Telegram Chat ID
-ADMIN_PHONE=+998901234567   # Admin telefon raqami
-ADMIN_PASSWORD=admin123     # Admin paroli
-```
+> [!NOTE]
+> `.env` fayli maxfiy bo'lib, u `.gitignore` ro'yxatida turadi va hech qachon GitHub ga yuklanmaydi.
 
 ### 3. Telegram buyruqlarini sozlash (ixtiyoriy)
 ```bash
